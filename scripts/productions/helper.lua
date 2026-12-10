@@ -326,10 +326,6 @@ function FabriX:getProductionStatus(production)
         return "renovation", false, {}, {}
     end
 
-    -- if FabriX:getShiftProductivity(production, FabriX:getCurrentShiftId()) <= 0 then
-    --     return "noStaff", false, {}, {}
-    -- end
-
     local point = production.productionPoint
 
     if point == nil or #(point.activeProductions or {}) == 0 then
