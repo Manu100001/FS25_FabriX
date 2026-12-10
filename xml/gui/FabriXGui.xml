@@ -112,7 +112,7 @@
                     <SmoothList id="productionList" profile="fs25_subCategoryList" startClipperElementName="startClipper" endClipperElementName="endClipper">
                         <ListItem profile="fs25_subCategoryListItem" name="fabrixCell">
                             <Bitmap profile="fs25_subCategoryListItemIcon" name="icon" />
-                            <Text profile="fabrix_workerName" name="name" />
+                            <Text profile="fabrix_factoryName" name="name" />
                             <Text profile="fabrix_workerInfo" name="info" />
                         </ListItem>
                     </SmoothList>

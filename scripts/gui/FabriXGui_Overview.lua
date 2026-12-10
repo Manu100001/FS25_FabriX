@@ -85,8 +85,10 @@ function FabriXGui:collectOverviewStats()
                 stats.idleFactories = stats.idleFactories + 1
             end
 
-            if status ~= "running" and status ~= "renovation" then
-                table.insert(stats.statusFactories, { name = name, status = status, partial = partial, missing = missing, low = low })
+            -- no active recipes is a deliberate choice, not an action item
+            if status ~= "running" and status ~= "renovation" and status ~= "noRecipe" then
+                table.insert(stats.statusFactories,
+                    { name = name, status = status, partial = partial, missing = missing, low = low })
             end
 
             stats.avgProductivity = stats.avgProductivity + avgShiftProductivity
@@ -193,7 +195,8 @@ function FabriXGui:refreshOverview()
     setText("ovAvgProd", tostring(string.format("%.0f%%", stats.avgProductivity * 100)))
     setText("ovIdleFactories", tostring(stats.idleFactories))
     setText("ovPropertyTax", g_i18n:formatMoney(stats.propertyTaxSum, 0, true, false))
-    setText("ovCostTotal", g_i18n:formatMoney(stats.salarySum + (stats.autoFeeSum or 0) + (stats.propertyTaxSum / 12), 0, true, false))
+    setText("ovCostTotal",
+        g_i18n:formatMoney(stats.salarySum + (stats.autoFeeSum or 0) + (stats.propertyTaxSum / 12), 0, true, false))
 
     local ratio = 0
 
@@ -215,13 +218,15 @@ function FabriXGui:refreshOverview()
     self.alertRows = {}
 
     for _, leader in ipairs(stats.missingLeaders) do
-        table.insert(self.alertRows, { text = string.format(g_i18n:getText("fabrix_gui_alert_no_leader"), leader.name, leader.role), color = { 0.90, 0.30, 0.20, 1 }, })
+        table.insert(self.alertRows,
+            { text = string.format(g_i18n:getText("fabrix_gui_alert_no_leader"), leader.name, leader.role), color = { 0.90, 0.30, 0.20, 1 }, })
     end
 
     -- red = produces nothing, orange = another recipe still runs, yellow = runs low
     for _, factory in ipairs(stats.statusFactories) do
         local isLow = factory.status == "low"
-        local color = isLow and { 0.95, 0.75, 0.20, 1 } or factory.partial and { 0.95, 0.55, 0.20, 1 } or { 0.90, 0.30, 0.20, 1 }
+        local color = isLow and { 0.95, 0.75, 0.20, 1 } or factory.partial and { 0.95, 0.55, 0.20, 1 } or
+            { 0.90, 0.30, 0.20, 1 }
         table.insert(self.alertRows, {
             text = string.format(g_i18n:getText("fabrix_gui_alert_status_" .. factory.status),
                 factory.name, FabriX:getFillTypeTitles(isLow and factory.low or factory.missing)),
@@ -229,7 +234,12 @@ function FabriXGui:refreshOverview()
         })
 
         if not isLow and #factory.low > 0 then
-            table.insert(self.alertRows, { text = string.format(g_i18n:getText("fabrix_gui_alert_status_low"), factory.name, FabriX:getFillTypeTitles(factory.low)), color = { 0.95, 0.75, 0.20, 1 } })
+            table.insert(self.alertRows,
+                {
+                    text = string.format(g_i18n:getText("fabrix_gui_alert_status_low"), factory.name,
+                        FabriX:getFillTypeTitles(factory.low)),
+                    color = { 0.95, 0.75, 0.20, 1 }
+                })
         end
     end
 

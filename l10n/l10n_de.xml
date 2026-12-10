@@ -225,7 +225,6 @@
 		<text name="fabrix_gui_alert_retiring_months" text="%s geht in %d Monat(en) in Rente" />
 		<text name="fabrix_gui_alert_pending_school" text="%d Facharbeiter warten auf Fortbildung" />
 		<text name="fabrix_gui_alert_status_noStaff" text="%s: produziert nicht - kein Personal in der aktuellen Schicht" />
-		<text name="fabrix_gui_alert_status_noRecipe" text="%s: keine aktiven Rezepte" />
 		<text name="fabrix_gui_alert_status_missing" text="%s: Rohstoffe fehlen (%s)" />
 		<text name="fabrix_gui_alert_status_full" text="%s: Lager voll" />
 		<text name="fabrix_gui_alert_status_low" text="%s: Rohstoffe werden bald knapp (%s)" />
@@ -321,7 +320,7 @@
 		<text name="fabrix_help_gui_open_title" text="Menü öffnen" />
 		<text name="fabrix_help_gui_open_text" text="Mit der Taste [K] öffnest und schließt du deine Firmenzentrale (Tastenbelegung in den Steuerungsoptionen anpassbar). Das Menü gliedert sich in vier Bereiche: Überblick, Einsatzplan, Mitarbeiter und Arbeitsmarkt." />
 		<text name="fabrix_help_gui_overview_title" text="Überblick" />
-		<text name="fabrix_help_gui_overview_text" text="Deine Leitstelle für alle Kernzahlen: Belegschaftsstärke, aktive Betriebe, Schichtauslastung, Gesamteffizienz und laufende Fixkosten auf einen Blick.&#10;&#10;Zusätzlich schlägt das System bei Engpässen sofort Alarm: Unbesetzte Schichten, fehlende Meister oder Betriebsleiter, Krankschreibungen, anstehende Renteneintritte oder fortbildungsbereite Angestellte werden direkt gemeldet. Genauso siehst du sofort, welcher Betrieb stillsteht – sei es durch Personalmangel, inaktive Rezepte, knappe Rohstoffe (unter 20 %) oder überlaufende Lager.&#10;&#10;Unter „Benachrichtigungen“ schaltest du Meldungen zu Aufstieg &amp; Fortbildung, Krankheit und Personalwechsel für dich ab." />
+		<text name="fabrix_help_gui_overview_text" text="Deine Leitstelle für alle Kernzahlen: Belegschaftsstärke, aktive Betriebe, Schichtauslastung, Gesamteffizienz und laufende Fixkosten auf einen Blick.&#10;&#10;Zusätzlich schlägt das System bei Engpässen sofort Alarm: Unbesetzte Schichten, fehlende Meister oder Betriebsleiter, Krankschreibungen, anstehende Renteneintritte oder fortbildungsbereite Angestellte werden direkt gemeldet. Genauso siehst du sofort, welcher Betrieb stillsteht – sei es durch Personalmangel, knappe Rohstoffe (unter 20 %) oder überlaufende Lager.&#10;&#10;Unter „Benachrichtigungen“ schaltest du Meldungen zu Aufstieg &amp; Fortbildung, Krankheit und Personalwechsel für dich ab." />
 		<text name="fabrix_help_gui_shiftplan_title" text="Einsatzplan" />
 		<text name="fabrix_help_gui_shiftplan_text" text="Hier koordinierst du das Drei-Schicht-System deiner Fabriken. Besetze Arbeitsplätze flexibel mit Personal, teile Führungskräfte für den Betrieb ein und behalte die Produktivität jeder einzelnen Schicht in Echtzeit im Blick. Oben rechts siehst du die Erfahrung der Fabrik und startest den Ausbau." />
 		<text name="fabrix_help_gui_employees_title" text="Mitarbeiter" />
