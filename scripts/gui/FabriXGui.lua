@@ -39,18 +39,18 @@ FabriXGui.POOL_CATEGORY_ROWS = {
     match = function(worker) return FabriX:canStartSchool(worker) end
   },
   {
-    id = "sick",
-    sources = { "erntehelfer", "facharbeiter", "azubis" },
-    source = "facharbeiter", -- icon only; employee lists come from sources
-    label = "fabrix_gui_ov_sick",
-    match = function(worker) return (worker.sickMinutesLeft or 0) > 0 end
-  },
-  {
     id = "resigning",
     sources = { "erntehelfer", "facharbeiter", "azubis" },
     source = "facharbeiter", -- icon only; employee lists come from sources
     label = "fabrix_gui_ov_resigning",
     match = function(worker) return (worker.resignationGiven or false) == true end
+  },
+  {
+    id = "sick",
+    sources = { "erntehelfer", "facharbeiter", "azubis" },
+    source = "facharbeiter", -- icon only; employee lists come from sources
+    label = "fabrix_gui_ov_sick",
+    match = function(worker) return (worker.sickMinutesLeft or 0) > 0 end
   }
 }
 
@@ -63,8 +63,8 @@ FabriXGui.TAB_MARKET = 4
 FabriXGui.POOL_SECTIONS = {
   { count = 3 },
   { title = "fabrix_gui_pool_section_training",  count = 2 },
+  { title = "fabrix_gui_pool_section_resigning", count = 1 },
   { title = "fabrix_gui_pool_section_sick",      count = 1 },
-  { title = "fabrix_gui_pool_section_resigning", count = 1 }
 }
 
 -- File-local aliases for the constants used in this core file.
@@ -188,7 +188,8 @@ function FabriXGui:onOpen()
 
   self:showTab(self.currentTab or 1)
   -- k key stays active while the menu is open -> closes the menu
-  local _, eventId = g_inputBinding:registerActionEvent(InputAction.FABRIX_OPEN_GUI, self, self.onToggleClose, false, true, false, true)
+  local _, eventId = g_inputBinding:registerActionEvent(InputAction.FABRIX_OPEN_GUI, self, self.onToggleClose, false,
+    true, false, true)
   self.closeEventId = eventId
 end
 

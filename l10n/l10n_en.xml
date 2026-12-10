@@ -225,7 +225,6 @@
         <text name="fabrix_gui_alert_retiring_months" text="%s is retiring in %d month(s)" />
         <text name="fabrix_gui_alert_pending_school" text="%d skilled workers waiting for training" />
         <text name="fabrix_gui_alert_status_noStaff" text="%s: not producing - no staff in the current shift" />
-        <text name="fabrix_gui_alert_status_noRecipe" text="%s: no active recipes" />
         <text name="fabrix_gui_alert_status_missing" text="%s: inputs missing (%s)" />
         <text name="fabrix_gui_alert_status_full" text="%s: storage full" />
         <text name="fabrix_gui_alert_status_low" text="%s: inputs running low (%s)" />
@@ -321,7 +320,7 @@
         <text name="fabrix_help_gui_open_title" text="Opening the menu" />
         <text name="fabrix_help_gui_open_text" text="Press [K] to open and close your company headquarters (key binding can be changed in the control settings). The menu is divided into four sections: Overview, Shift plan, Employees and Job market." />
         <text name="fabrix_help_gui_overview_title" text="Overview" />
-        <text name="fabrix_help_gui_overview_text" text="Your control center for all key figures: workforce size, active factories, shift utilisation, overall efficiency and running fixed costs at a glance.&#10;&#10;On top of that, the system raises the alarm immediately when there are bottlenecks: vacant shifts, missing Masters or Directors, sick notes, upcoming retirements or employees ready for training are reported directly. You also see immediately which factory is at a standstill – whether due to a lack of staff, inactive recipes, low inputs (below 20 %) or overflowing storage.&#10;&#10;Under &quot;Notifications&quot; you can switch off messages about promotion &amp; training, sickness and staff changes for yourself." />
+        <text name="fabrix_help_gui_overview_text" text="Your control center for all key figures: workforce size, active factories, shift utilisation, overall efficiency and running fixed costs at a glance.&#10;&#10;On top of that, the system raises the alarm immediately when there are bottlenecks: vacant shifts, missing Masters or Directors, sick notes, upcoming retirements or employees ready for training are reported directly. You also see immediately which factory is at a standstill – whether due to a lack of staff, low inputs (below 20 %) or overflowing storage.&#10;&#10;Under &quot;Notifications&quot; you can switch off messages about promotion &amp; training, sickness and staff changes for yourself." />
         <text name="fabrix_help_gui_shiftplan_title" text="Shift plan" />
         <text name="fabrix_help_gui_shiftplan_text" text="Here you coordinate the three-shift system of your factories. Fill workplaces flexibly with staff, assign leaders to the factory and keep an eye on the productivity of every single shift in real time. At the top right you see the factory's experience and start the upgrade." />
         <text name="fabrix_help_gui_employees_title" text="Employees" />

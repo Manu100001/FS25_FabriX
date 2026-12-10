@@ -325,13 +325,22 @@ function FabriX:getProductionStatus(production)
     if production.isOnUpgrade then
         return "renovation", false, {}, {}
     end
-    if FabriX:getShiftProductivity(production, FabriX:getCurrentShiftId()) <= 0 then
-        return "noStaff", false, {}, {}
-    end
+
+    -- if FabriX:getShiftProductivity(production, FabriX:getCurrentShiftId()) <= 0 then
+    --     return "noStaff", false, {}, {}
+    -- end
+
     local point = production.productionPoint
-    local storage = point and point.storage
+
+    if point == nil or #(point.activeProductions or {}) == 0 then
+        return "noRecipe", false, {}, {}
+    end
+
+    local hasStaff = FabriX:getShiftProductivity(production, FabriX:getCurrentShiftId()) > 0
+    local storage = point.storage
+
     local running, full, missing, low, seen = 0, false, {}, {}, {}
-    for _, recipe in ipairs(point and point.activeProductions or {}) do
+    for _, recipe in ipairs(point.activeProductions) do
         if recipe.status == ProductionPoint.PROD_STATUS.RUNNING then
             running = running + 1
         elseif recipe.status == ProductionPoint.PROD_STATUS.NO_OUTPUT_SPACE then
@@ -359,11 +368,13 @@ function FabriX:getProductionStatus(production)
             end
         end
     end
-    if point == nil or #(point.activeProductions or {}) == 0 then
-        return "noRecipe", false, {}, {}
-    end
-    if #missing > 0 then return "missing", running > 0, missing, low end
-    if full then return "full", running > 0, missing, low end
+
+
+    local partial = hasStaff and running > 0
+
+    if #missing > 0 then return "missing", partial, missing, low end
+    if full then return "full", partial, missing, low end
+    if not hasStaff then return "noStaff", false, missing, low end
     if #low > 0 then return "low", false, missing, low end
     return "running", false, missing, low
 end
