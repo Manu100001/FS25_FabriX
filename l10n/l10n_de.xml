@@ -8,7 +8,7 @@
 		<text name="finance_fabrixElectricity" text="Stromkosten" />
 		<text name="finance_fabrixTransportation" text="Transportkosten" />
 		<text name="finance_fabrixSalary" text="Löhne &amp; Gehälter" />
-		<text name="finance_fabrixSeverance" texLt="Abfindungen" />
+		<text name="finance_fabrixSeverance" text="Abfindungen" />
 		<text name="finance_fabrixHiring" text="Personalbeschaffung" />
 		<text name="finance_fabrixSchool" text="Fortbildung" />
 		<text name="finance_fabrixPenalty" text="Strafzahlungen" />
