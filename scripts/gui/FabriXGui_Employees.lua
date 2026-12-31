@@ -123,6 +123,8 @@ function FabriXGui:showEmployeeDetail(worker)
             self.trainButton:setVisible(false)
         end
 
+        self.buttonBox:invalidateLayout()
+
         return
     end
 
@@ -294,6 +296,8 @@ function FabriXGui:showEmployeeDetail(worker)
             self.trainButton:setText(string.format(g_i18n:getText("fabrix_gui_btn_train"), FabriX:getSchoolMonths(worker)))
         end
     end
+
+    self.buttonBox:invalidateLayout()
 end
 
 function FabriXGui:onClickFireEmployee()

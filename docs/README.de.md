@@ -72,7 +72,7 @@ Jede Fabrik kann rund um die Uhr produzieren, sofern die drei Schichten à 8 Stu
 
 ## Mitarbeiter
 
-Mitarbeiter sammeln Erfahrung (XP), solange sie in einer laufenden Produktion ihre Schicht arbeiten. Ein voller Arbeitsmonat bringt rund **10 XP**. Mit genug XP steigen sie im Level auf und werden produktiver. Mit dem Level steigt auch das Gehalt. In der Fortbildung und während einer laufenden Kündigung sammeln Azubis und Facharbeiter keine XP.
+Mitarbeiter sammeln Erfahrung (XP), solange sie in einer laufenden Produktion ihre Schicht arbeiten. Ein voller Arbeitsmonat bringt rund **10 XP**. Mit genug XP steigen sie im Level auf und werden produktiver. Mit dem Level steigt auch das Gehalt. In der Fortbildung sammeln Azubis und Facharbeiter keine XP. Während einer laufenden Kündigung steigen Facharbeiter nicht auf.
 
 Auf dem Arbeitsmarkt gibt es drei Kategorien:
 
@@ -215,6 +215,12 @@ Ein höheres Level bringt:
 
 > **Wichtig:** Ab Level 3 produziert eine Fabrik **nur mit Meister**, ab Level 5 zusätzlich **nur mit Betriebsleiter**. Ohne sie liegt die Produktivität bei 0 %. Plane deine Führungskräfte also vor dem Ausbau ein.
 
+### Auto-Modus
+
+Ab Level 2 kannst du im Schichtplan für jede Fabrik einzeln den Auto-Modus einschalten. Er besetzt freie Schicht- und Führungsplätze selbst und kostet 150€ pro Fabrik und Monat. Entfernst du einen Mitarbeiter von Hand, bleibt der Platz bis zum Ende des Tages (Mitternacht) frei. Zum Tageswechsel besetzt der Auto-Mode dann wieder alle freien Plätze.
+
+Entfernst du alle Mitarbeiter auf einmal aus der Schicht mit dem Button, wird der Auto-Modus automatisch deaktiviert.
+
 ## Kosten & Finanzen
 
 FabriX ersetzt die festen Produktionskosten des Basisspiels durch echte Betriebs- und Personalkosten:
@@ -234,9 +240,8 @@ FabriX ersetzt die festen Produktionskosten des Basisspiels durch echte Betriebs
 
 Wasser und Strom fallen nur an, solange eine Produktion läuft. Für die Fabriken aus dem Basisspiel sind feste Verbrauchsmengen für Strom und Wasser hinterlegt. Fabriken aus anderen Mods verbrauchen zufällige Mengen an Strom und Wasser. Die FabriX-Kostenarten erscheinen als eigene Zeilen in der Finanzübersicht im Pausenmenü, der Ausbau wie ein Gebäudekauf des Basisspiels. So siehst du genau, wohin dein Geld fließt.
 
-## Einschränkungen
+## Sonstiges
 
-- Im Mehrspieler erscheinen Benachrichtigungen in der Sprache des Hosts bzw. Servers.
 - Auf dedizierten Servern wurde FabriX erfolgreich getestet.
 - FabriX ist in meiner Freizeit entstanden, Fehler können daher leider auftreten. Ich versuche zwar, FabriX ausgiebig zu testen. Dies schließt Fehler aber nicht gänzlich aus.
 

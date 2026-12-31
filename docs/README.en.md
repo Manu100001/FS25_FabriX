@@ -68,7 +68,7 @@ Every factory can produce around the clock, provided the three 8-hour shifts are
 
 ## Employees
 
-Employees gain experience (XP) while working their shift in a running production. A full working month yields about **10 XP**. With enough XP they level up and become more productive. The salary also rises with the level. Apprentices and skilled workers gain no XP while in training or during a running notice period.
+Employees gain experience (XP) while working their shift in a running production. A full working month yields about **10 XP**. With enough XP they level up and become more productive. The salary also rises with the level. Apprentices and skilled workers gain no XP while in training. Skilled workers do not level up during a running notive period.
 
 The job market offers three categories:
 
@@ -211,6 +211,12 @@ A higher level gives you:
 
 > **Important:** From level 3, a factory **only produces with a Master**; from level 5 it **also needs a Director**. Without them, productivity is 0%. Plan your leaders before upgrading.
 
+### Auto mode
+
+From level 2 you can switch on Auto mode for each factory in the shift plan. It fills vacant shift and leadership slots on its own and costs 150€ per month and factory. If you remove an employee by hand, the slot stays vacant until the end of the day (midnight).
+
+Removing all employees with the button, the auto mode is automatically switched off.
+
 ## Costs & finance
 
 FabriX replaces the base game's fixed production costs with real operating and staff costs:
@@ -230,9 +236,8 @@ FabriX replaces the base game's fixed production costs with real operating and s
 
 Water and electricity are only charged while a production is running. Fixed electricity and water consumption values have been set for the base game factories. Factories from other mods use random amounts of electricity and water. These cost types appear as their own rows in the finance overview in the pause menu, so you can see exactly where your money goes. A factory's upgrade costs are booked like a base-game building purchase.
 
-## Limitations
+## Other
 
-- In multiplayer, notifications appear in the host's or server's language.
 - FabriX has been successfully tested on dedicated servers.
 - FabriX was created in my spare time, so unfortunately bugs can occur. I do try to test FabriX thoroughly. However, this does not completely rule out bugs.
 

@@ -47,6 +47,8 @@ function FabriXGui:populateWorkerMarket()
     if self.hireButton ~= nil then
         self.hireButton:setVisible(self.selectedWorker ~= nil)
     end
+
+    self.buttonBox:invalidateLayout()
 end
 
 -- =========================================================================
@@ -70,9 +72,12 @@ function FabriXGui:updateWorkerSelection(index)
     self.selectedWorkerIndex = index
     local worker = self.workerRows[index]
     self.selectedWorker = worker
+
     if self.hireButton ~= nil then
         self.hireButton:setVisible(worker ~= nil)
     end
+
+    self.buttonBox:invalidateLayout()
 end
 
 function FabriXGui:onWorkerSelected(list, section, index)
