@@ -291,7 +291,7 @@
                 </Button>
             </GuiElement>
         </GuiElement>
-        <BoxLayout profile="fs25_dialogButtonBox">
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonBox">
             <Button profile="fabrix_hireLeft" id="hireButton" text="$l10n_fabrix_gui_btn_hire" onClick="onClickHire" inputAction="MENU_ACCEPT" visible="false" />
             <Button profile="fabrix_trainLeft" id="trainButton" text="$l10n_fabrix_gui_btn_train_default" onClick="onClickTrainEmployee" inputAction="MENU_EXTRA_2" visible="false" />
             <Button profile="fabrix_fireLeft" id="fireButton" text="$l10n_fabrix_gui_btn_dismiss" onClick="onClickFireEmployee" inputAction="MENU_EXTRA_1" visible="false" />

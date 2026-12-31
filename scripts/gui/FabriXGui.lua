@@ -275,6 +275,9 @@ function FabriXGui:showTab(index)
     end
   end
 
+  -- setVisible does not re-arrange a BoxLayout
+  self.buttonBox:invalidateLayout()
+
   if index ~= TAB_MARKET then
     self.selectedWorker = nil
   end

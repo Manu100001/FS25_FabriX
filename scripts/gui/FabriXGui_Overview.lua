@@ -39,6 +39,10 @@ function FabriXGui:collectOverviewStats()
 
             local name = FabriX:getProductionName(production)
             local level = production.level or 1
+            local status, partial, missing, low = FabriX:getProductionStatus(production)
+
+            -- no active recipes or renovation: open positions are no action item
+            local isActive = status ~= "noRecipe" and status ~= "renovation"
 
             -- count free shift slots
             local slotsPerShift = FabriX:getSlotsPerShift(production)
@@ -57,16 +61,16 @@ function FabriXGui:collectOverviewStats()
             stats.totalSlots = stats.totalSlots + totalSlots
             stats.totalFreeSlots = stats.totalFreeSlots + free
 
-            if free > 0 then
+            if isActive and free > 0 then
                 table.insert(stats.freeSlotFactories, { name = name, free = free, total = totalSlots })
             end
 
             -- missing leadership roles
-            if level >= FabriX.ROLE_MIN_LEVEL.meister and not FabriX:getRoleHolder(production, "meister") then
+            if isActive and level >= FabriX.ROLE_MIN_LEVEL.meister and not FabriX:getRoleHolder(production, "meister") then
                 table.insert(stats.missingLeaders, { name = name, role = g_i18n:getText("fabrix_role_meister") })
             end
 
-            if level >= FabriX.ROLE_MIN_LEVEL.betriebsleiter and not FabriX:getRoleHolder(production, "betriebsleiter") then
+            if isActive and level >= FabriX.ROLE_MIN_LEVEL.betriebsleiter and not FabriX:getRoleHolder(production, "betriebsleiter") then
                 table.insert(
                     stats.missingLeaders, { name = name, role = g_i18n:getText("fabrix_role_betriebsleiter") })
             end
@@ -80,13 +84,12 @@ function FabriXGui:collectOverviewStats()
             local avgShiftProductivity = productivitySum / FabriX.worker.SHIFT_COUNT
 
             -- idle = produces nothing right now, whatever the reason
-            local status, partial, missing, low = FabriX:getProductionStatus(production)
+
             if status == "renovation" or status == "noStaff" or status == "noRecipe" or ((status == "missing" or status == "full") and not partial) then
                 stats.idleFactories = stats.idleFactories + 1
             end
 
-            -- no active recipes is a deliberate choice, not an action item
-            if status ~= "running" and status ~= "renovation" and status ~= "noRecipe" then
+            if isActive and status ~= "running" then
                 table.insert(stats.statusFactories,
                     { name = name, status = status, partial = partial, missing = missing, low = low })
             end

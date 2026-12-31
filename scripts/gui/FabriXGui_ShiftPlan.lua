@@ -161,6 +161,8 @@ function FabriXGui:showShiftPlan(production)
         if self.upgradeButton ~= nil then
             self.upgradeButton:setVisible(false)
         end
+
+        self.buttonBox:invalidateLayout()
         return
     end
 
@@ -208,6 +210,8 @@ function FabriXGui:showShiftPlan(production)
     if self.visitButton ~= nil then
         self.visitButton:setVisible(getVisitPosition(production) ~= nil)
     end
+
+    self.buttonBox:invalidateLayout()
 
     local slotCount = FabriX:getSlotsPerShift(production)
     local farmId = g_currentMission:getFarmId()
